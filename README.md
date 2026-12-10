@@ -2,7 +2,7 @@
 
 > Turn any real job posting into a realistic simulated "first assignment" for that role.
 
-**Status:** early development. Phase 0 (setup) done; Phase 1 (job posting parser) next.
+**Status:** early development. Phase 1 done: ProofWork reads a job posting and extracts the role, seniority, skills and tools. Phase 2 (simulation generator) next.
 
 ## The problem
 
@@ -32,7 +32,9 @@ First roles: **Data Analyst** and **Data Engineer**.
 
 ## Demo
 
-_Screenshots and a demo video will be added after Phase 1._
+Paste a job posting into `/proofwork` and it builds a checked job profile (example uses a made-up posting):
+
+![ProofWork parsing a Data Engineer posting](docs/images/phase1-parse.png)
 
 ## Tech stack
 
@@ -49,12 +51,13 @@ uv sync
 uv run pytest
 ```
 
-Try the skill skeleton: open the folder in Claude Code and type `/proofwork`.
+Try the skill: open the folder in Claude Code, type `/proofwork`, and paste a job posting.
+Your posting and results are saved in `workspace/`, which is never committed.
 
 ## Roadmap
 
 - [x] Phase 0: Setup (repo, Python env, notes, skill skeleton)
-- [ ] Phase 1: Job posting parser
+- [x] Phase 1: Job posting parser
 - [ ] Phase 2: Simulation generator (company, messy data, tasks)
 - [ ] Phase 3: AI manager (tasks over time, follow-ups, changing requirements, saved progress)
 - [ ] Phase 4: Submissions + AI review (rubric per skill)

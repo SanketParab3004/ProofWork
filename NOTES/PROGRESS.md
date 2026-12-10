@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 1: Job posting parser (not started). Phase 0 done, tagged v0.0.1.
+Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 pending). Phase 0 done, tagged v0.0.1.
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -12,11 +12,20 @@ Phase 1: Job posting parser (not started). Phase 0 done, tagged v0.0.1.
   https://github.com/SanketParab3004/ProofWork
 - 2026-11-10: User ran `/proofwork` in Claude Code themselves: works. Tagged `v0.0.1`
   (Phase 0 done, Codex test carried over).
+- 2026-11-10: Phase 1 started on branch `phase-1-parser`: `JobProfile` Pydantic model + tests;
+  user wrote `detect_seniority()` (keywords, whole-word regex, "N years" rule). 19 tests pass.
+- 2026-12-09: user wrote `save_profile()`; added `uv run proofwork check <json>` CLI
+  (src/proofwork/cli.py) and SKILL.md step 1 (paste posting -> workspace/<run>/job_profile.json
+  -> check). Tested headless with a synthetic posting: works. 26 tests pass.
+- 2026-12-09: User ran `/proofwork` with a synthetic Data Engineer posting: correct (mid,
+  data_engineer, logistics). Screenshot in docs/images/phase1-parse.png, README updated.
 
 ## Next step (exact)
-1. Start Phase 1: job posting parser (plan the data shape first: role, skills, tools, seniority).
-2. Carry-over from Phase 0: test the skill in Codex CLI on/after 2026-11-12 (no Codex
-   access until then) and before 2026-11-24.
+1. With user's OK: push branch, open PR `phase-1-parser` -> `main` (teach PRs), merge,
+   tag v0.1.0. Then Phase 1 learning recap + draft LinkedIn post #1 (never post).
+   Then Phase 2: simulation generator (fictional company + messy dataset + task list).
+2. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
+   if the user has access then.
 
 ## Deadlines
 - **2026-11-24: Codex + ChatGPT Plus access ends.** Test the skill in Codex CLI
@@ -25,6 +34,8 @@ Phase 1: Job posting parser (not started). Phase 0 done, tagged v0.0.1.
 ## Open problems
 - `gh` may not be on PATH in old shells; use "C:\Program Files\GitHub CLI\gh.exe".
 - Codex skill folder path to confirm when testing (`.agents/skills/` expected).
+- "Nice to have" tools (e.g. "pandas is a plus") are listed as normal tools. Maybe add a
+  `nice_to_have` field later if the simulation needs it.
 
 ## LinkedIn posts
 | # | Milestone | Planned | Drafted | Posted |
