@@ -22,3 +22,10 @@
 - **Feature branches + PR per phase** – `phase-1-parser` merges into `main` via a pull request.
 - **Whole-word regex for seniority keywords** – `\bintern(ship)?\b`, `\blead\b`, so words like
   "international" or "leading" don't trigger false matches. Default is `mid` when no clue.
+
+## 2026-12-09
+- **`proofwork check` CLI (plain `sys.argv`, no click/typer)** – one command doesn't need a CLI
+  library. The skill writes JSON, the CLI validates + saves the cleaned version. Registered in
+  `[project.scripts]` so `uv run proofwork` works.
+- **Run folders `workspace/<YYYYMMDD-HHMM>-<role>/`** – one folder per simulation, gitignored,
+  holds `posting.txt` and `job_profile.json` (later: data, tasks, submissions).

@@ -49,8 +49,7 @@ class JobProfile(BaseModel):
 
 
 def detect_seniority(text: str) -> Seniority:
-    """Guess seniority from a job posting's text, using simple rules.
-    """
+    """Guess seniority from a job posting's text, using simple rules."""
     text = text.lower()
 
     if re.search(r"\bintern(ship)?\b", text):
@@ -69,14 +68,12 @@ def detect_seniority(text: str) -> Seniority:
             return Seniority.JUNIOR
         if years >= 5:
             return Seniority.SENIOR
-    
+
     return Seniority.MID
 
-def save_profile(profile: JobProfile, folder: Path) -> Path:
-    """Save the profile as folder/job_profile.json and return that path.
 
-    YOUR TASK. Make tests/test_save_profile.py pass.
-    """
+def save_profile(profile: JobProfile, folder: Path) -> Path:
+    """Save the profile as folder/job_profile.json and return that path."""
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "job_profile.json"
     path.write_text(profile.model_dump_json(indent=2), encoding="utf-8")
