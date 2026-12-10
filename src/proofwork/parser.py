@@ -5,6 +5,7 @@ JobProfile as JSON; this module validates and cleans it. The rule-based helpers
 give a free, testable baseline and a cross-check for the AI's answer.
 """
 import re
+from pathlib import Path
 from enum import Enum
 
 from pydantic import BaseModel, Field, field_validator
@@ -70,3 +71,13 @@ def detect_seniority(text: str) -> Seniority:
             return Seniority.SENIOR
     
     return Seniority.MID
+
+def save_profile(profile: JobProfile, folder: Path) -> Path:
+    """Save the profile as folder/job_profile.json and return that path.
+
+    YOUR TASK. Make tests/test_save_profile.py pass.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "job_profile.json"
+    path.write_text(profile.model_dump_json(indent=2), encoding="utf-8")
+    return path
