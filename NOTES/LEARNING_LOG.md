@@ -54,3 +54,15 @@ Project skeleton, tests, notes, privacy-safe Git, public repo, and a skill that 
 - **pytest `tmp_path`**: a fresh temporary folder per test, so tests never touch real files.
 - **CLI + exit codes**: `uv run proofwork check file.json`; 0 = OK, 1 = error, 2 = wrong usage.
 - **How skill + core connect**: Claude reads the posting and writes JSON -> our Python checks it.
+- **Pull request (PR)**: a page on GitHub showing every change from a branch, reviewed before it
+  joins `main`. "Merge" adds the branch's commits to `main`. PR #1 = Phase 1.
+- **Tag v0.1.0**: marks the end of Phase 1 (0.1 = first real feature).
+
+### Phase 1 recap
+ProofWork reads a job posting: Claude fills a JobProfile, our Python checks and saves it.
+You wrote `detect_seniority()` and `save_profile()`, fixed a word-boundary bug, read test
+errors, and merged your first PR.
+
+### Practice
+- Open PR #1 on GitHub and read the "Files changed" tab.
+- Try `/proofwork` with a Data Analyst posting and check the seniority it picks.

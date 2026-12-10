@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 pending). Phase 0 done, tagged v0.0.1.
+Phase 2: Simulation generator (not started). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -19,12 +19,15 @@ Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 p
   -> check). Tested headless with a synthetic posting: works. 26 tests pass.
 - 2026-12-09: User ran `/proofwork` with a synthetic Data Engineer posting: correct (mid,
   data_engineer, logistics). Screenshot in docs/images/phase1-parse.png, README updated.
+- 2026-12-09: PR #1 merged into main (branch deleted), tagged + pushed v0.1.0.
+  LinkedIn post #1 drafted in private/linkedin/post-1-phase1.md (gitignored).
 
 ## Next step (exact)
-1. With user's OK: push branch, open PR `phase-1-parser` -> `main` (teach PRs), merge,
-   tag v0.1.0. Then Phase 1 learning recap + draft LinkedIn post #1 (never post).
-   Then Phase 2: simulation generator (fictional company + messy dataset + task list).
-2. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
+1. User edits + posts LinkedIn post #1 themselves (fill the [brackets]); record the date below.
+2. Start Phase 2 on a new branch `phase-2-simulation`: from job_profile.json, generate a
+   fictional company brief + one small messy CSV dataset + a task list. Plan the data shape
+   first (Pydantic model), tests first, give the user a small coding task.
+3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
    if the user has access then.
 
 ## Deadlines
@@ -40,7 +43,7 @@ Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 p
 ## LinkedIn posts
 | # | Milestone | Planned | Drafted | Posted |
 |---|-----------|---------|---------|--------|
-| 1 | After Phase 1 (problem + "no experience" story + screenshot) | | | |
+| 1 | After Phase 1 (problem + "no experience" story + screenshot) | 2026-12 | 2026-12-09 | |
 | 2 | After Phase 3 (first full simulation, screen recording) | | | |
 | 3 | After Phase 5 (sample report + one hard lesson) | | | |
 | 4 | After Phase 6 (open-source release, ask for testers) | | | |
