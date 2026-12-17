@@ -52,8 +52,10 @@ class Scenario(BaseModel):
 
 
 def add_duplicates(rows: list[dict], rng: random.Random, n: int) -> list[dict]:
-    """Return a NEW list with n extra copies of random rows, inserted at random places.
-
-    YOUR TASK. Make tests/test_add_duplicates.py pass.
-    """
-    raise NotImplementedError
+    """Return a NEW list with n extra copies of random rows, inserted at random places."""
+    result = list(rows)
+    for _ in range(n):
+        row = rng.choice(rows)
+        position = rng.randrange(len(result) + 1)
+        result.insert(position, dict(row))
+    return result
