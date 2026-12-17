@@ -29,3 +29,12 @@
   `[project.scripts]` so `uv run proofwork` works.
 - **Run folders `workspace/<YYYYMMDD-HHMM>-<role>/`** – one folder per simulation, gitignored,
   holds `posting.txt` and `job_profile.json` (later: data, tasks, submissions).
+
+## 2026-12-17
+- **Scenario = AI writes JSON, Python makes the data** – Claude invents company/columns/tasks
+  (`scenario.json`); Python generates `data.csv` from a seed with stdlib only (`random`, `csv`,
+  `datetime`). LLMs are unreliable at writing hundreds of rows; seeded Python is testable.
+- **Defects answer key (`defects.json`)** – the generator records every defect it injects, so the
+  Phase 4 reviewer can check what the user found. The skill must never show it to the user.
+- **First column is a unique int ID (1001, 1002, ...)** – so duplicate rows are the only repeats.
+- **Each task lists `skills`** – Phase 4 scores per skill; adding it now avoids a later migration.

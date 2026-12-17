@@ -54,3 +54,11 @@ def test_needs_three_to_five_tasks():
 def test_task_must_name_a_skill():
     with pytest.raises(ValidationError):
         make(tasks=[{"title": "T", "description": "D", "skills": []}] * 3)
+
+
+def test_first_column_must_be_int_id():
+    with pytest.raises(ValidationError):
+        make(columns=[
+            {"name": "status", "type": "category", "values": ["a"]},
+            {"name": "id", "type": "int"},
+        ])

@@ -66,3 +66,12 @@ errors, and merged your first PR.
 ### Practice
 - Open PR #1 on GitHub and read the "Files changed" tab.
 - Try `/proofwork` with a Data Analyst posting and check the seniority it picks.
+
+## 2026-12-17 (Phase 2)
+- **Data types**: `int` (whole number), `str` (text), `list` `[...]` (ordered items),
+  `dict` `{key: value}` (like one spreadsheet row). A list of dicts = a whole table.
+- **`list(x)` / `dict(x)`**: built-in functions that make a copy.
+- **for loop**: `for _ in range(n):` repeats the indented lines n times.
+- **Indentation = what's inside**: `return` inside the loop stopped it after round 1 (your bug, fixed).
+- **Random seed**: `random.Random(42)` gives the same "random" results every time -> testable.
+- **`rng.randrange(len(result) + 1)`**: N items have N+1 places to insert something.
