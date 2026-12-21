@@ -91,3 +91,14 @@ fixed an indentation bug, and merged PR #2.
 - **Enum statuses**: `Status.PENDING / ASSIGNED / SUBMITTED` – fixed set of allowed values.
 - **Inside vs outside the loop (again!)**: "once per item" = inside; "after checking all" = outside.
 - **State machine**: rules about which step can follow which (assign -> change? -> submit).
+
+## 2026-12-20 (first full run, day 1)
+- **Raw vs cleaned copy**: never edit the original file; clean a copy and keep a change log so others can check.
+- **Remove vs flag**: delete only when sure it is a true duplicate; otherwise flag and ask.
+- Practice: do Task 2 (weekly dashboard spec + SQL) and Task 3 (A/B readout: metric, result, decision).
+- **pandas basics**: `read_csv`, `shape`, `head`, `isna().sum()`, `duplicated()`, `drop_duplicates()`,
+  `.str.lower()`, `to_datetime(..., format=..., errors="coerce")`, `fillna`, `to_csv(index=False)`.
+- **DD/MM vs MM/DD**: `24/06/2026` proves day-first (no month 24).
+- **Errors fixed**: wrong folder (path appeared twice in the error) and a typo `wwworkspace`.
+  Tip: read the LAST line of a Python error first; ProofWork commands run from `\ProofWork>`.
+- **Hand-in habit**: check you handed in everything the manager asked for (forgot the change log).

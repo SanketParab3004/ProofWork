@@ -49,3 +49,4 @@
 - **Free text goes in files, not CLI args** (`change <run> <file>`) – quotes break shell args.
 - **Manager name picked by Python from the seed** – stays the same after resume.
 - **Q&A log `manager_log.md`** – read on resume so the manager's answers stay consistent.
+- **`submit` takes one file** – multi-file hand-ins are copied to `submissions/` by hand; consider multi-file support in Phase 4.
