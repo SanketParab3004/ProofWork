@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 2: Simulation generator (in progress, branch `phase-2-simulation`, not pushed). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 2: Simulation generator (done locally on `phase-2-simulation`; PR #2 + tag v0.2.0 pending). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -25,11 +25,12 @@ Phase 2: Simulation generator (in progress, branch `phase-2-simulation`, not pus
   3-5 tasks with skills, seed); user wrote `add_duplicates()`; `generate()` makes a messy CSV
   (blanks, mixed date formats, upper-case categories, 1 outlier, duplicate rows) + defects.json
   answer key; `uv run proofwork scenario <json>`; SKILL.md step 2. Headless test works. 48 tests.
+- 2026-12-20: User ran `/proofwork` steps 1+2 themselves: works. README updated.
 
 ## Next step (exact)
-1. User runs `/proofwork` steps 1+2 themselves with a made-up posting; look at data.csv together.
-   Possible small user task: another defect injector (e.g. extra spaces in text).
-   Then finish Phase 2: README update, PR #2 -> main, tag v0.2.0. (Ask before pushing.)
+1. With user's OK: push branch, open PR #2 `phase-2-simulation` -> `main`, merge, tag v0.2.0.
+   Then Phase 2 recap, then Phase 3 (AI manager: hands out tasks one at a time, answers
+   questions, changes a requirement, saves progress in workspace/<run>/progress.json).
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
