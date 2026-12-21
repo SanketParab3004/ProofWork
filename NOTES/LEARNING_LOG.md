@@ -84,3 +84,10 @@ fixed an indentation bug, and merged PR #2.
 
 ### Practice
 - Open a `data.csv` from a run and try to find each kind of mess yourself (Excel or VS Code).
+
+## 2026-12-20 (Phase 3)
+- **`enumerate`**: `for i, task in enumerate(tasks):` gives position and item together.
+- **`None`**: Python's "nothing", returned when no task is pending.
+- **Enum statuses**: `Status.PENDING / ASSIGNED / SUBMITTED` – fixed set of allowed values.
+- **Inside vs outside the loop (again!)**: "once per item" = inside; "after checking all" = outside.
+- **State machine**: rules about which step can follow which (assign -> change? -> submit).

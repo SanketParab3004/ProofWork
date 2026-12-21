@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 3: AI manager (not started). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -27,12 +27,16 @@ Phase 3: AI manager (not started). Phase 2 done (PR #2 merged, tag v0.2.0). Phas
   answer key; `uv run proofwork scenario <json>`; SKILL.md step 2. Headless test works. 48 tests.
 - 2026-12-20: User ran `/proofwork` steps 1+2 themselves: works. README updated.
   PR #2 merged into main (branch deleted), tagged + pushed v0.2.0.
+- 2026-12-20: Phase 3 started on `phase-3-manager`: manager.py (progress.json: one task at a time,
+  exactly one requirement change on a seeded task, never task 1; start never overwrites);
+  user wrote `next_pending()`; CLI start/status/next/change/submit; SKILL.md resume + step 3.
+  Headless test: manager assigns task 1 in character. 60 tests pass.
 
 ## Next step (exact)
-1. Start Phase 3 on branch `phase-3-manager`: AI manager hands out tasks one at a time,
-   answers questions, changes one requirement mid-way, saves progress in
-   workspace/<run>/progress.json. Plan the data shape first (Pydantic), tests first,
-   small user task.
+1. User runs a full simulation themselves (`/proofwork`: posting -> company -> manager, all
+   tasks, ask questions, get the requirement change, stop and resume once). Fix what breaks.
+   Then: screen recording for LinkedIn post #2, README update, PR #3, tag v0.3.0.
+   Check where the user's run folders land (only the Dec 9 run was in workspace/).
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
