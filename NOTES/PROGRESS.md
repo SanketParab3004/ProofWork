@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 pending). Phase 0 done, tagged v0.0.1.
+Phase 2: Simulation generator (done locally on `phase-2-simulation`; PR #2 + tag v0.2.0 pending). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -19,12 +19,21 @@ Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 p
   -> check). Tested headless with a synthetic posting: works. 26 tests pass.
 - 2026-12-09: User ran `/proofwork` with a synthetic Data Engineer posting: correct (mid,
   data_engineer, logistics). Screenshot in docs/images/phase1-parse.png, README updated.
+- 2026-12-09: PR #1 merged into main (branch deleted), tagged + pushed v0.1.0.
+  LinkedIn post #1 drafted in private/linkedin/post-1-phase1.md (gitignored).
+- 2026-12-17: Phase 2 started on `phase-2-simulation`: `Scenario` model (company, columns,
+  3-5 tasks with skills, seed); user wrote `add_duplicates()`; `generate()` makes a messy CSV
+  (blanks, mixed date formats, upper-case categories, 1 outlier, duplicate rows) + defects.json
+  answer key; `uv run proofwork scenario <json>`; SKILL.md step 2. Headless test works. 48 tests.
+- 2026-12-20: User ran `/proofwork` steps 1+2 themselves: works. README updated.
 
 ## Next step (exact)
-1. With user's OK: push branch, open PR `phase-1-parser` -> `main` (teach PRs), merge,
-   tag v0.1.0. Then Phase 1 learning recap + draft LinkedIn post #1 (never post).
-   Then Phase 2: simulation generator (fictional company + messy dataset + task list).
-2. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
+1. With user's OK: push branch, open PR #2 `phase-2-simulation` -> `main`, merge, tag v0.2.0.
+   Then Phase 2 recap, then Phase 3 (AI manager: hands out tasks one at a time, answers
+   questions, changes a requirement, saves progress in workspace/<run>/progress.json).
+2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
+   date they posted it; fill the table.
+3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
    if the user has access then.
 
 ## Deadlines
@@ -40,7 +49,7 @@ Phase 1: Job posting parser (done locally on `phase-1-parser`; PR + tag v0.1.0 p
 ## LinkedIn posts
 | # | Milestone | Planned | Drafted | Posted |
 |---|-----------|---------|---------|--------|
-| 1 | After Phase 1 (problem + "no experience" story + screenshot) | | | |
+| 1 | After Phase 1 (problem + "no experience" story + screenshot) | 2026-12 | 2026-12-09 | |
 | 2 | After Phase 3 (first full simulation, screen recording) | | | |
 | 3 | After Phase 5 (sample report + one hard lesson) | | | |
 | 4 | After Phase 6 (open-source release, ask for testers) | | | |

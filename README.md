@@ -2,7 +2,7 @@
 
 > Turn any real job posting into a realistic simulated "first assignment" for that role.
 
-**Status:** early development. Phase 1 done: ProofWork reads a job posting and extracts the role, seniority, skills and tools. Phase 2 (simulation generator) next.
+**Status:** early development. Phases 1 and 2 done: ProofWork reads a job posting, then builds a fictional company, a messy dataset and 3-5 tasks for that role. Phase 3 (AI manager) next.
 
 ## The problem
 
@@ -52,13 +52,13 @@ uv run pytest
 ```
 
 Try the skill: open the folder in Claude Code, type `/proofwork`, and paste a job posting.
-Your posting and results are saved in `workspace/`, which is never committed.
+Your posting, the generated `data.csv` and your results are saved in `workspace/`, which is never committed.
 
 ## Roadmap
 
 - [x] Phase 0: Setup (repo, Python env, notes, skill skeleton)
 - [x] Phase 1: Job posting parser
-- [ ] Phase 2: Simulation generator (company, messy data, tasks)
+- [x] Phase 2: Simulation generator (company, messy data, tasks)
 - [ ] Phase 3: AI manager (tasks over time, follow-ups, changing requirements, saved progress)
 - [ ] Phase 4: Submissions + AI review (rubric per skill)
 - [ ] Phase 5: Portfolio report (HTML/PDF)

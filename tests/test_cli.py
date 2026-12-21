@@ -31,3 +31,32 @@ def test_missing_file_fails(tmp_path):
 
 def test_bad_usage():
     assert main([]) == 2
+
+
+def test_scenario_writes_data_and_hides_answer_key(tmp_path, capsys):
+    path = tmp_path / "scenario.json"
+    path.write_text(json.dumps({
+        "company_name": "Tidewell Logistics",
+        "industry": "logistics",
+        "brief": "A shipping company.",
+        "table_name": "shipments",
+        "rows": 30,
+        "columns": [
+            {"name": "shipment_id", "type": "int", "min": 1, "max": 999},
+            {"name": "status", "type": "category", "values": ["delivered", "delayed"]},
+        ],
+        "tasks": [{"title": "Count delays", "description": "D", "skills": ["sql"]}] * 3,
+    }), encoding="utf-8")
+
+    assert main(["scenario", str(path)]) == 0
+    out = capsys.readouterr().out
+    assert "OK: Tidewell Logistics" in out and "task 1: Count delays" in out
+    assert "blank" not in out  # answer key stays hidden
+    assert (tmp_path / "data.csv").exists() and (tmp_path / "defects.json").exists()
+
+
+def test_scenario_invalid_file_fails(tmp_path, capsys):
+    path = tmp_path / "scenario.json"
+    path.write_text('{"company_name": "X"}', encoding="utf-8")
+    assert main(["scenario", str(path)]) == 1
+    assert "invalid scenario" in capsys.readouterr().out
