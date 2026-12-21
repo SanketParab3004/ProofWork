@@ -75,3 +75,12 @@ errors, and merged your first PR.
 - **Indentation = what's inside**: `return` inside the loop stopped it after round 1 (your bug, fixed).
 - **Random seed**: `random.Random(42)` gives the same "random" results every time -> testable.
 - **`rng.randrange(len(result) + 1)`**: N items have N+1 places to insert something.
+
+### Phase 2 recap
+ProofWork builds a fictional company, a messy CSV (blanks, mixed dates, odd casing, an outlier,
+duplicates) and 3-5 tasks. Claude invents the scenario; seeded Python makes the data so it is
+the same every time and testable. You wrote `add_duplicates()`, learned lists/dicts/loops,
+fixed an indentation bug, and merged PR #2.
+
+### Practice
+- Open a `data.csv` from a run and try to find each kind of mess yourself (Excel or VS Code).
