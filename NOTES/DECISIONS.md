@@ -50,3 +50,7 @@
 - **Manager name picked by Python from the seed** – stays the same after resume.
 - **Q&A log `manager_log.md`** – read on resume so the manager's answers stay consistent.
 - **`submit` takes one file** – multi-file hand-ins are copied to `submissions/` by hand; consider multi-file support in Phase 4.
+
+## 2026-12-26
+- **Phase 4 review must handle missing or unfinished hand-ins** (missing file, template
+  placeholder left in) - both got through in the first full run.

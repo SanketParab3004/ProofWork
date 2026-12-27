@@ -102,3 +102,13 @@ fixed an indentation bug, and merged PR #2.
 - **Errors fixed**: wrong folder (path appeared twice in the error) and a typo `wwworkspace`.
   Tip: read the LAST line of a Python error first; ProofWork commands run from `\ProofWork>`.
 - **Hand-in habit**: check you handed in everything the manager asked for (forgot the change log).
+
+## 2026-12-26 (first full run: tasks 2 and 3)
+- **SQL with DuckDB** (runs SQL on a CSV): `DATE_TRUNC('week', ...)`, `COUNT`, `SUM`, `AVG`,
+  `GROUP BY` one or two columns, `WHERE ... IS NULL / IS NOT NULL`, `COALESCE`.
+- **Check totals**: channel totals must add up to the overall total.
+- **A/B test**: no visitor counts means no conversion rate. Mean vs median. p-value 0.141 > 0.05
+  = "could be luck, can't tell yet", not "it is luck".
+- **Read the typo**: `script` instead of `scipy` -> "No module named".
+- **Practice**: rewrite weekly.py from memory; explain p-value in your own words; before handing
+  in, search the file for `<`.
