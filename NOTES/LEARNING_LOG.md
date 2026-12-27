@@ -75,3 +75,40 @@ errors, and merged your first PR.
 - **Indentation = what's inside**: `return` inside the loop stopped it after round 1 (your bug, fixed).
 - **Random seed**: `random.Random(42)` gives the same "random" results every time -> testable.
 - **`rng.randrange(len(result) + 1)`**: N items have N+1 places to insert something.
+
+### Phase 2 recap
+ProofWork builds a fictional company, a messy CSV (blanks, mixed dates, odd casing, an outlier,
+duplicates) and 3-5 tasks. Claude invents the scenario; seeded Python makes the data so it is
+the same every time and testable. You wrote `add_duplicates()`, learned lists/dicts/loops,
+fixed an indentation bug, and merged PR #2.
+
+### Practice
+- Open a `data.csv` from a run and try to find each kind of mess yourself (Excel or VS Code).
+
+## 2026-12-20 (Phase 3)
+- **`enumerate`**: `for i, task in enumerate(tasks):` gives position and item together.
+- **`None`**: Python's "nothing", returned when no task is pending.
+- **Enum statuses**: `Status.PENDING / ASSIGNED / SUBMITTED` – fixed set of allowed values.
+- **Inside vs outside the loop (again!)**: "once per item" = inside; "after checking all" = outside.
+- **State machine**: rules about which step can follow which (assign -> change? -> submit).
+
+## 2026-12-20 (first full run, day 1)
+- **Raw vs cleaned copy**: never edit the original file; clean a copy and keep a change log so others can check.
+- **Remove vs flag**: delete only when sure it is a true duplicate; otherwise flag and ask.
+- Practice: do Task 2 (weekly dashboard spec + SQL) and Task 3 (A/B readout: metric, result, decision).
+- **pandas basics**: `read_csv`, `shape`, `head`, `isna().sum()`, `duplicated()`, `drop_duplicates()`,
+  `.str.lower()`, `to_datetime(..., format=..., errors="coerce")`, `fillna`, `to_csv(index=False)`.
+- **DD/MM vs MM/DD**: `24/06/2026` proves day-first (no month 24).
+- **Errors fixed**: wrong folder (path appeared twice in the error) and a typo `wwworkspace`.
+  Tip: read the LAST line of a Python error first; ProofWork commands run from `\ProofWork>`.
+- **Hand-in habit**: check you handed in everything the manager asked for (forgot the change log).
+
+## 2026-12-26 (first full run: tasks 2 and 3)
+- **SQL with DuckDB** (runs SQL on a CSV): `DATE_TRUNC('week', ...)`, `COUNT`, `SUM`, `AVG`,
+  `GROUP BY` one or two columns, `WHERE ... IS NULL / IS NOT NULL`, `COALESCE`.
+- **Check totals**: channel totals must add up to the overall total.
+- **A/B test**: no visitor counts means no conversion rate. Mean vs median. p-value 0.141 > 0.05
+  = "could be luck, can't tell yet", not "it is luck".
+- **Read the typo**: `script` instead of `scipy` -> "No module named".
+- **Practice**: rewrite weekly.py from memory; explain p-value in your own words; before handing
+  in, search the file for `<`.

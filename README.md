@@ -2,7 +2,7 @@
 
 > Turn any real job posting into a realistic simulated "first assignment" for that role.
 
-**Status:** early development. Phases 1 and 2 done: ProofWork reads a job posting, then builds a fictional company, a messy dataset and 3-5 tasks for that role. Phase 3 (AI manager) next.
+**Status:** early development. Phases 1-3 done: ProofWork reads a job posting, builds a fictional company with a messy dataset and 3-5 tasks, and an AI manager walks you through them. Phase 4 (AI review) next.
 
 ## The problem
 
@@ -54,12 +54,16 @@ uv run pytest
 Try the skill: open the folder in Claude Code, type `/proofwork`, and paste a job posting.
 Your posting, the generated `data.csv` and your results are saved in `workspace/`, which is never committed.
 
+The manager gives you one task at a time, answers questions, changes one requirement along the way,
+and checks that your hand-in is complete. You can stop any time: type `/proofwork` again to resume.
+Work is not scored yet (Phase 4).
+
 ## Roadmap
 
 - [x] Phase 0: Setup (repo, Python env, notes, skill skeleton)
 - [x] Phase 1: Job posting parser
 - [x] Phase 2: Simulation generator (company, messy data, tasks)
-- [ ] Phase 3: AI manager (tasks over time, follow-ups, changing requirements, saved progress)
+- [x] Phase 3: AI manager (tasks over time, follow-ups, changing requirements, saved progress)
 - [ ] Phase 4: Submissions + AI review (rubric per skill)
 - [ ] Phase 5: Portfolio report (HTML/PDF)
 - [ ] Phase 6: Polish skill mode (Claude Code + Codex CLI), install guide, first release

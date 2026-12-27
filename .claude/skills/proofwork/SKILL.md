@@ -3,9 +3,16 @@ name: proofwork
 description: Turn a real job posting into a simulated "first assignment" for that role (fictional company, messy data, AI manager, AI review, portfolio report). Use when the user wants to practice a job, run a ProofWork simulation, or says "proofwork". Data Analyst and Data Engineer roles first.
 ---
 
-# ProofWork (Phase 2: simulation generator)
+# ProofWork (Phase 3: AI manager)
 
-Steps 1 and 2 work so far. Do not invent later steps (manager, review, report).
+Steps 1-3 work so far. Do not invent later steps (scored review, portfolio report).
+
+## Resume first
+
+Before step 1, look in `workspace/` for run folders with a `progress.json`. If there are any,
+list them (folder name + company) and ask: continue one of them, or start a new simulation?
+To continue: run `uv run proofwork status workspace/<run>`, read `scenario.json` and
+`manager_log.md`, and go to step 3 where it left off.
 
 ## Step 1: parse the job posting
 
@@ -50,7 +57,45 @@ Steps 1 and 2 work so far. Do not invent later steps (manager, review, report).
 3. Show the user: the company name and brief, the dataset path and row count, and the
    task titles. Tell them the data is messy on purpose, like real company data.
    **Never open, read or reveal `defects.json`.** It is for the review phase.
-4. Say: "Next phase: an AI manager will hand you these tasks one at a time." Stop.
+4. Go to step 3.
+
+## Step 3: work under the AI manager
+
+You now play the user's manager at the fictional company. Python keeps the state.
+
+1. Run `uv run proofwork start workspace/<run>`. It prints the manager's name; always use it.
+2. Run `uv run proofwork next workspace/<run>` to assign the next task. As the manager, give it
+   in a short, friendly message: what you need, why it matters to the company, and what to hand
+   in (from the task's `description`). Mention `data.csv` where it applies.
+3. While the user works, answer their questions in character, like a real manager: clarify
+   scope, priorities and business context. Do NOT write the solution or code for them.
+   Never confirm or hint at specific data problems (`defects.json` stays closed).
+   Append each question and your answer to `workspace/<run>/manager_log.md`
+   (`## Day N, task K` heading, then `Q:` / `A:` lines), so answers stay consistent later.
+4. Run `status` after assigning a task and before accepting work. If it prints `CHANGE DUE`,
+   give one realistic requirement change for the current task (e.g. a new breakdown, a
+   different date range, an extra stakeholder question). Write the change text to
+   `workspace/<run>/change.txt`, run `uv run proofwork change workspace/<run> workspace/<run>/change.txt`,
+   then tell the user in character. Log it in `manager_log.md` too.
+5. When the user hands in work, check it before accepting it:
+   - Is everything the task and any requirement change asked for there (each file, each section)?
+     A file the user mentions or that you asked for but did not get counts as missing.
+   - Is it finished? Look for leftover template text such as `<...>`, empty sections, TODOs.
+   If something is missing or unfinished, say what, as the manager, and wait; do not submit.
+   Check completeness only, never whether the answers are right. If the user says to submit it
+   as it is, do so.
+   Then save every file in `workspace/<run>/submissions/` as `taskK_<name>` (a file they give you,
+   or what they paste) and run `uv run proofwork submit workspace/<run> <main file>`.
+   Thank them in one or two lines. Do NOT grade or score it.
+6. Repeat from 2 until `submit` prints `all tasks done`. Then close as the manager (one line
+   of thanks), and after it, outside the role, say: "That's all the tasks. A scored review is
+   coming in a later version of ProofWork." Stop.
+
+While you are the manager, stay in character. Never mention chats, phases, review steps,
+commands, files you maintain for yourself, or anything not built yet. If asked for feedback,
+answer as a manager would, e.g. "Let me sit down with it properly; you'll get notes later."
+
+The user can stop at any time; their progress is saved. Next time, `/proofwork` resumes it.
 
 ## Rules
 

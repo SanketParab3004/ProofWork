@@ -60,3 +60,21 @@ def test_scenario_invalid_file_fails(tmp_path, capsys):
     path.write_text('{"company_name": "X"}', encoding="utf-8")
     assert main(["scenario", str(path)]) == 1
     assert "invalid scenario" in capsys.readouterr().out
+
+
+def test_start_refuses_to_overwrite_progress(tmp_path, capsys):
+    scenario = {
+        "company_name": "Tidewell", "industry": "logistics", "brief": "B", "table_name": "t",
+        "columns": [{"name": "id", "type": "int"}, {"name": "s", "type": "category", "values": ["a"]}],
+        "tasks": [{"title": f"T{i}", "description": "D", "skills": ["sql"]} for i in range(3)],
+    }
+    (tmp_path / "scenario.json").write_text(json.dumps(scenario), encoding="utf-8")
+    assert main(["start", str(tmp_path)]) == 0
+    before = (tmp_path / "progress.json").read_text(encoding="utf-8")
+    assert main(["start", str(tmp_path)]) == 1
+    assert "refused" in capsys.readouterr().out
+    assert (tmp_path / "progress.json").read_text(encoding="utf-8") == before
+
+
+def test_wrong_arg_count():
+    assert main(["submit", "run"]) == 2

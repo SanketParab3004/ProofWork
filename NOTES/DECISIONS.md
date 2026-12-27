@@ -38,3 +38,19 @@
   Phase 4 reviewer can check what the user found. The skill must never show it to the user.
 - **First column is a unique int ID (1001, 1002, ...)** – so duplicate rows are the only repeats.
 - **Each task lists `skills`** – Phase 4 scores per skill; adding it now avoids a later migration.
+
+## 2026-12-20
+- **Manager = Claude talks, Python keeps state (`progress.json`)** – tasks by index; statuses
+  pending/assigned/submitted; simulated `day` counter (not real dates).
+- **Requirement change decided by Python** – seeded `change_task` (never task 1); `status` prints
+  CHANGE DUE and `submit` is refused until it's recorded. If the LLM decided, it would happen
+  never or every time.
+- **No grading in Phase 3** – the manager only acknowledges submissions; Phase 4 scores them.
+- **Free text goes in files, not CLI args** (`change <run> <file>`) – quotes break shell args.
+- **Manager name picked by Python from the seed** – stays the same after resume.
+- **Q&A log `manager_log.md`** – read on resume so the manager's answers stay consistent.
+- **`submit` takes one file** – multi-file hand-ins are copied to `submissions/` by hand; consider multi-file support in Phase 4.
+
+## 2026-12-26
+- **Phase 4 review must handle missing or unfinished hand-ins** (missing file, template
+  placeholder left in) - both got through in the first full run.

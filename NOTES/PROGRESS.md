@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 2: Simulation generator (done locally on `phase-2-simulation`; PR #2 + tag v0.2.0 pending). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -26,11 +26,18 @@ Phase 2: Simulation generator (done locally on `phase-2-simulation`; PR #2 + tag
   (blanks, mixed date formats, upper-case categories, 1 outlier, duplicate rows) + defects.json
   answer key; `uv run proofwork scenario <json>`; SKILL.md step 2. Headless test works. 48 tests.
 - 2026-12-20: User ran `/proofwork` steps 1+2 themselves: works. README updated.
+  PR #2 merged into main (branch deleted), tagged + pushed v0.2.0.
+- 2026-12-20: Phase 3 started on `phase-3-manager`: manager.py (progress.json: one task at a time,
+  exactly one requirement change on a seeded task, never task 1; start never overwrites);
+  user wrote `next_pending()`; CLI start/status/next/change/submit; SKILL.md resume + step 3.
+  Headless test: manager assigns task 1 in character. 60 tests pass.
 
 ## Next step (exact)
-1. With user's OK: push branch, open PR #2 `phase-2-simulation` -> `main`, merge, tag v0.2.0.
-   Then Phase 2 recap, then Phase 3 (AI manager: hands out tasks one at a time, answers
-   questions, changes a requirement, saves progress in workspace/<run>/progress.json).
+0. FIRST FULL RUN DONE (2026-12-26): `workspace/20261220-2300-junior-data-analyst/`, all 3 tasks
+   submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
+   in submissions/) still has the `<roll out...>` placeholder under Recommendation.
+1. README update, ask before push, PR #3,
+   tag v0.3.0. Then LinkedIn post #2 (needs a screen recording; none made during the first run).
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
@@ -41,6 +48,8 @@ Phase 2: Simulation generator (done locally on `phase-2-simulation`; PR #2 + tag
   BEFORE this date (copy/link skill to `.agents/skills/proofwork/` and check it loads).
 
 ## Open problems
+- Manager fixes from the live run: done 2026-12-26 in SKILL.md (checks hand-in is complete,
+  saves every file, stays in character). Headless test passed.
 - `gh` may not be on PATH in old shells; use "C:\Program Files\GitHub CLI\gh.exe".
 - Codex skill folder path to confirm when testing (`.agents/skills/` expected).
 - "Nice to have" tools (e.g. "pandas is a plus") are listed as normal tools. Maybe add a
