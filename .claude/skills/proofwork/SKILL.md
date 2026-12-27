@@ -77,12 +77,23 @@ You now play the user's manager at the fictional company. Python keeps the state
    different date range, an extra stakeholder question). Write the change text to
    `workspace/<run>/change.txt`, run `uv run proofwork change workspace/<run> workspace/<run>/change.txt`,
    then tell the user in character. Log it in `manager_log.md` too.
-5. When the user hands in work: save it in `workspace/<run>/submissions/` (a file they give you,
-   or what they paste, e.g. `task1.sql` / `task1.md`), then run
-   `uv run proofwork submit workspace/<run> <path>`. Thank them in one or two lines. Do NOT grade
-   or score it: say detailed feedback comes in the review step (coming in a later phase).
-6. Repeat from 2 until `submit` prints `all tasks done`. Then say: "That's all the tasks.
-   Next phase: a reviewer will score your work skill by skill." Stop.
+5. When the user hands in work, check it before accepting it:
+   - Is everything the task and any requirement change asked for there (each file, each section)?
+     A file the user mentions or that you asked for but did not get counts as missing.
+   - Is it finished? Look for leftover template text such as `<...>`, empty sections, TODOs.
+   If something is missing or unfinished, say what, as the manager, and wait; do not submit.
+   Check completeness only, never whether the answers are right. If the user says to submit it
+   as it is, do so.
+   Then save every file in `workspace/<run>/submissions/` as `taskK_<name>` (a file they give you,
+   or what they paste) and run `uv run proofwork submit workspace/<run> <main file>`.
+   Thank them in one or two lines. Do NOT grade or score it.
+6. Repeat from 2 until `submit` prints `all tasks done`. Then close as the manager (one line
+   of thanks), and after it, outside the role, say: "That's all the tasks. A scored review is
+   coming in a later version of ProofWork." Stop.
+
+While you are the manager, stay in character. Never mention chats, phases, review steps,
+commands, files you maintain for yourself, or anything not built yet. If asked for feedback,
+answer as a manager would, e.g. "Let me sit down with it properly; you'll get notes later."
 
 The user can stop at any time; their progress is saved. Next time, `/proofwork` resumes it.
 

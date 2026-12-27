@@ -36,7 +36,7 @@ Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2
 0. FIRST FULL RUN DONE (2026-12-26): `workspace/20261220-2300-junior-data-analyst/`, all 3 tasks
    submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
-1. Fix the manager problems (see Open problems), then README update, ask before push, PR #3,
+1. README update, ask before push, PR #3,
    tag v0.3.0. Then LinkedIn post #2 (needs a screen recording; none made during the first run).
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
@@ -48,12 +48,8 @@ Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2
   BEFORE this date (copy/link skill to `.agents/skills/proofwork/` and check it loads).
 
 ## Open problems
-- Skill fixes found in the live run (not done yet):
-  - Manager accepted task 3 with an unfilled `<...>` placeholder.
-  - Manager mentions "the review step, which isn't built yet": stay in role.
-  - Manager must check the hand-in has everything asked for (Tom accepted task 1 without
-    the change log).
-  - Manager broke character: "I can't mark up your work in this chat". Stay in role.
+- Manager fixes from the live run: done 2026-12-26 in SKILL.md (checks hand-in is complete,
+  saves every file, stays in character). Headless test passed.
 - `gh` may not be on PATH in old shells; use "C:\Program Files\GitHub CLI\gh.exe".
 - Codex skill folder path to confirm when testing (`.agents/skills/` expected).
 - "Nice to have" tools (e.g. "pandas is a plus") are listed as normal tools. Maybe add a
