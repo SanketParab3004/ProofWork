@@ -36,9 +36,9 @@ Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag 
 0. FIRST FULL RUN DONE (2026-12-26): `workspace/20261220-2300-junior-data-analyst/`, all 3 tasks
    submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
-1. LinkedIn post #2 (draft only; needs a screen recording of a run).
-   Then Phase 4 on branch `phase-4-review`: reviewer scores each submission per skill with a
+1. Phase 4 on branch `phase-4-review`: reviewer scores each submission per skill with a
    rubric, using defects.json as the answer key; handle missing or unfinished hand-ins.
+   (LinkedIn post #2 posted 2026-12-26.)
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
@@ -60,7 +60,7 @@ Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag 
 | # | Milestone | Planned | Drafted | Posted |
 |---|-----------|---------|---------|--------|
 | 1 | After Phase 1 (problem + "no experience" story + screenshot) | 2026-12 | 2026-12-09 | |
-| 2 | After Phase 3 (first full simulation, screen recording) | | 2026-12-26 | |
+| 2 | After Phase 3 (first full simulation, screen recording) | | 2026-12-26 | 2026-12-26 |
 | 3 | After Phase 5 (sample report + one hard lesson) | | | |
 | 4 | After Phase 6 (open-source release, ask for testers) | | | |
 | 5 | After Phase 7 / real users | | | |
