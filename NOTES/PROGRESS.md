@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -36,8 +36,9 @@ Phase 3: AI manager (in progress, branch `phase-3-manager`, not pushed). Phase 2
 0. FIRST FULL RUN DONE (2026-12-26): `workspace/20261220-2300-junior-data-analyst/`, all 3 tasks
    submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
-1. README update, ask before push, PR #3,
-   tag v0.3.0. Then LinkedIn post #2 (needs a screen recording; none made during the first run).
+1. LinkedIn post #2 (draft only; needs a screen recording of a run).
+   Then Phase 4 on branch `phase-4-review`: reviewer scores each submission per skill with a
+   rubric, using defects.json as the answer key; handle missing or unfinished hand-ins.
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6

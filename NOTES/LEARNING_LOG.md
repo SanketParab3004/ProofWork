@@ -112,3 +112,8 @@ fixed an indentation bug, and merged PR #2.
 - **Read the typo**: `script` instead of `scipy` -> "No module named".
 - **Practice**: rewrite weekly.py from memory; explain p-value in your own words; before handing
   in, search the file for `<`.
+
+### Phase 3 recap
+An AI manager gives tasks one at a time and remembers progress. Claude does the talking; Python
+keeps the state and the rules. You wrote `next_pending()`, then played a junior analyst: cleaned
+data with pandas, wrote SQL with DuckDB, handled a changed requirement and read an A/B test.
