@@ -60,7 +60,7 @@ Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag 
 | # | Milestone | Planned | Drafted | Posted |
 |---|-----------|---------|---------|--------|
 | 1 | After Phase 1 (problem + "no experience" story + screenshot) | 2026-12 | 2026-12-09 | |
-| 2 | After Phase 3 (first full simulation, screen recording) | | | |
+| 2 | After Phase 3 (first full simulation, screen recording) | | 2026-12-26 | |
 | 3 | After Phase 5 (sample report + one hard lesson) | | | |
 | 4 | After Phase 6 (open-source release, ask for testers) | | | |
 | 5 | After Phase 7 / real users | | | |
