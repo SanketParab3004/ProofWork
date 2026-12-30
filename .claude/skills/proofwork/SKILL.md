@@ -3,9 +3,9 @@ name: proofwork
 description: Turn a real job posting into a simulated "first assignment" for that role (fictional company, messy data, AI manager, AI review, portfolio report). Use when the user wants to practice a job, run a ProofWork simulation, or says "proofwork". Data Analyst and Data Engineer roles first.
 ---
 
-# ProofWork (Phase 4: AI review)
+# ProofWork (Phase 5: portfolio report)
 
-Steps 1-4 work so far. Do not invent later steps (portfolio report).
+Steps 1-5 work.
 
 ## Resume first
 
@@ -14,7 +14,7 @@ list them (folder name + company) and ask: continue one of them, or start a new 
 To continue: run `uv run proofwork status workspace/<run>`, read `scenario.json` and
 `manager_log.md`, and go to step 3 where it left off.
 If every task is already submitted: offer step 4 (the review) when there is no `review.json`,
-otherwise show the saved scores and improvements from it.
+otherwise show the saved scores and improvements from it and offer the report (step 5).
 
 ## Step 1: parse the job posting
 
@@ -121,6 +121,12 @@ senior colleague. Do not inflate. Also offer this when resuming a finished run w
    fix the draft and run it again.
 5. Show the skill scores as a short table, then per task: one strength and the improvements.
    Say the score is practice feedback from an AI, not a certificate.
+
+## Step 5: portfolio report
+
+After the review, run `uv run proofwork report workspace/<run>`. Tell the user to open
+`report.html` in a browser and use Print -> Save as PDF to share it. Remind them to read it
+first: it quotes their hand-ins. Do not edit the report or remove its disclaimer.
 
 ## Rules
 

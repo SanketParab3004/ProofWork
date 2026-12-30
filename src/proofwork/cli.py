@@ -9,6 +9,7 @@
   uv run proofwork submit <run_folder> <path> hand in the current task
   uv run proofwork inspect <run_folder>       facts about the handed-in files
   uv run proofwork review <run_folder> <json> check and save the review, print skill scores
+  uv run proofwork report <run_folder>        write report.html from a reviewed run
 
 The skill (Claude/Codex) writes the JSON and plays the manager; these commands
 check the files and keep the state, printing a short summary or the error.
@@ -19,11 +20,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from proofwork import manager, review
+from proofwork import manager, report, review
 from proofwork.parser import JobProfile, save_profile
 from proofwork.scenario import Scenario, generate, save_dataset
 
-USAGE = "usage: proofwork check|scenario <json> | start|status|next <run> | change|submit|review <run> <file> | inspect <run>"
+USAGE = "usage: proofwork check|scenario <json> | start|status|next <run> | change|submit|review <run> <file> | inspect|report <run>"
 
 
 def check(path: Path) -> None:
@@ -115,6 +116,13 @@ def save_review(run: Path, review_file: Path) -> None:
         print(f"{skill}: {level:.1f}")
 
 
+def save_report(run: Path) -> None:
+    page = report.build_report(run)
+    path = run / "report.html"
+    path.write_text(page, encoding="utf-8")
+    print(f"OK: {path}")
+
+
 COMMANDS = {
     "check": (check, "job profile", 1),
     "scenario": (scenario, "scenario", 1),
@@ -125,6 +133,7 @@ COMMANDS = {
     "submit": (submit, "file", 2),
     "inspect": (inspect, "file", 1),
     "review": (save_review, "review", 2),
+    "report": (save_report, "report", 1),
 }
 
 
