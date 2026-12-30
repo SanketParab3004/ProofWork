@@ -59,3 +59,5 @@
 - **Claude scores, Python checks** - fixed 1-4 levels, every skill of every task needs evidence;
   `inspect` reports counts from handed-in files and does not judge.
 - **Multi-file hand-ins** are found by name (`submissions/taskK_*`); `progress.json` unchanged.
+- **Report = one HTML file, no AI, no PDF library** - browser "Save as PDF"; disclaimer is in code.
+- **Report quotes hand-ins (first 60 lines), not data files**; file names only, never paths.
