@@ -127,3 +127,7 @@ data with pandas, wrote SQL with DuckDB, handled a changed requirement and read 
 - **Check quoted figures on all rows**, not the first 10 printed.
 - **`Int64`**: pandas whole-number type that allows blanks.
 - **Practice**: apply the review's improvements to the Cartwheel files.
+
+### Phase 4 recap
+Claude scores on a fixed 1-4 scale with evidence; Python checks the review is complete and counts
+facts in the files. You wrote `skill_averages()` and got your first review.
