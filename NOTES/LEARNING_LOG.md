@@ -117,3 +117,7 @@ fixed an indentation bug, and merged PR #2.
 An AI manager gives tasks one at a time and remembers progress. Claude does the talking; Python
 keeps the state and the rules. You wrote `next_pending()`, then played a junior analyst: cleaned
 data with pandas, wrote SQL with DuckDB, handled a changed requirement and read an A/B test.
+
+## 2026-12-29
+- **`skill_averages`**: collect into a dict of lists (`setdefault`), then `sum / len` per skill.
+- **Practice**: write it again without looking.

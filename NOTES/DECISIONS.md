@@ -54,3 +54,8 @@
 ## 2026-12-26
 - **Phase 4 review must handle missing or unfinished hand-ins** (missing file, template
   placeholder left in) - both got through in the first full run.
+
+## 2026-12-29
+- **Claude scores, Python checks** - fixed 1-4 levels, every skill of every task needs evidence;
+  `inspect` reports counts from handed-in files and does not judge.
+- **Multi-file hand-ins** are found by name (`submissions/taskK_*`); `progress.json` unchanged.

@@ -3,9 +3,9 @@ name: proofwork
 description: Turn a real job posting into a simulated "first assignment" for that role (fictional company, messy data, AI manager, AI review, portfolio report). Use when the user wants to practice a job, run a ProofWork simulation, or says "proofwork". Data Analyst and Data Engineer roles first.
 ---
 
-# ProofWork (Phase 3: AI manager)
+# ProofWork (Phase 4: AI review)
 
-Steps 1-3 work so far. Do not invent later steps (scored review, portfolio report).
+Steps 1-4 work so far. Do not invent later steps (portfolio report).
 
 ## Resume first
 
@@ -56,7 +56,7 @@ To continue: run `uv run proofwork status workspace/<run>`, read `scenario.json`
    - It writes `data.csv` (the messy dataset) and `defects.json` (the answer key).
 3. Show the user: the company name and brief, the dataset path and row count, and the
    task titles. Tell them the data is messy on purpose, like real company data.
-   **Never open, read or reveal `defects.json`.** It is for the review phase.
+   **Never open, read or reveal `defects.json` before step 4** (the review).
 4. Go to step 3.
 
 ## Step 3: work under the AI manager
@@ -88,14 +88,37 @@ You now play the user's manager at the fictional company. Python keeps the state
    or what they paste) and run `uv run proofwork submit workspace/<run> <main file>`.
    Thank them in one or two lines. Do NOT grade or score it.
 6. Repeat from 2 until `submit` prints `all tasks done`. Then close as the manager (one line
-   of thanks), and after it, outside the role, say: "That's all the tasks. A scored review is
-   coming in a later version of ProofWork." Stop.
+   of thanks), and after it, outside the role, say: "That's all the tasks. Want your review
+   now?" If yes, go to step 4.
 
 While you are the manager, stay in character. Never mention chats, phases, review steps,
 commands, files you maintain for yourself, or anything not built yet. If asked for feedback,
 answer as a manager would, e.g. "Let me sit down with it properly; you'll get notes later."
 
 The user can stop at any time; their progress is saved. Next time, `/proofwork` resumes it.
+
+## Step 4: review the work
+
+Only after every task is submitted. You are no longer the manager: you are a fair, specific
+senior colleague. Do not inflate. Also offer this when resuming a finished run with no `review.json`.
+
+1. Run `uv run proofwork inspect workspace/<run>`. These are facts from code; trust them.
+2. Read the files in `submissions/`, `scenario.json` (tasks), `progress.json` (each requirement
+   change) and `manager_log.md`. Only now may you read `defects.json`, to see which data problems
+   existed and which the user caught.
+3. Write `workspace/<run>/review_draft.json`:
+   `{"tasks": [{"task": 0, "scores": [{"skill": "...", "level": 3, "evidence": "..."}],
+   "strengths": ["..."], "improvements": ["..."]}]}`
+   - `task` is the index from `inspect`; score exactly that task's skills.
+   - Levels: 1 missing, 2 partial, 3 meets the task, 4 strong (beyond what was asked).
+   - `evidence` points to something in the hand-in or an `inspect` fact. At least one
+     improvement per task, concrete enough to act on.
+   - A missing file, unfilled template text or an ignored requirement change caps the affected
+     skill at 2. A problem the user flagged and explained on purpose is not a miss.
+4. Run `uv run proofwork review workspace/<run> workspace/<run>/review_draft.json`. If refused,
+   fix the draft and run it again.
+5. Show the skill scores as a short table, then per task: one strength and the improvements.
+   Say the score is practice feedback from an AI, not a certificate.
 
 ## Rules
 

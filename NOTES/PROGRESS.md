@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 4: AI review (built on `phase-4-review`, not pushed). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -36,17 +36,13 @@ Phase 4: submissions + AI review (not started). Phase 3 done (PR #3 merged, tag 
 0. FIRST FULL RUN DONE (2026-12-26): `workspace/20261220-2300-junior-data-analyst/`, all 3 tasks
    submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
-1. Phase 4 on branch `phase-4-review`: reviewer scores each submission per skill with a
-   rubric, using defects.json as the answer key; handle missing or unfinished hand-ins.
-   (LinkedIn post #2 posted 2026-12-26.)
+1. 2026-12-29: review.py (rubric 1-4, file checks; user wrote `skill_averages()`), CLI
+   inspect/review, SKILL.md step 4; headless test graded weak work low. Next: user runs
+   `/proofwork` on the Cartwheel run to get reviewed, then README, ask before push, PR #4, v0.4.0.
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
    if the user has access then.
-
-## Deadlines
-- **2026-11-24: Codex + ChatGPT Plus access ends.** Test the skill in Codex CLI
-  BEFORE this date (copy/link skill to `.agents/skills/proofwork/` and check it loads).
 
 ## Open problems
 - Manager fixes from the live run: done 2026-12-26 in SKILL.md (checks hand-in is complete,
