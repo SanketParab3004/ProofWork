@@ -13,6 +13,8 @@ Before step 1, look in `workspace/` for run folders with a `progress.json`. If t
 list them (folder name + company) and ask: continue one of them, or start a new simulation?
 To continue: run `uv run proofwork status workspace/<run>`, read `scenario.json` and
 `manager_log.md`, and go to step 3 where it left off.
+If every task is already submitted: offer step 4 (the review) when there is no `review.json`,
+otherwise show the saved scores and improvements from it.
 
 ## Step 1: parse the job posting
 
