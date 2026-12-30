@@ -2,7 +2,7 @@
 
 > Turn any real job posting into a realistic simulated "first assignment" for that role.
 
-**Status:** early development. Phases 1-4 done: ProofWork reads a job posting, builds a fictional company with a messy dataset and 3-5 tasks, an AI manager walks you through them, and an AI reviewer scores your work. Phase 5 (portfolio report) next.
+**Status:** early development. Phases 1-5 done: ProofWork reads a job posting, builds a fictional company with a messy dataset and 3-5 tasks, an AI manager walks you through them, an AI reviewer scores your work, and you get a portfolio report. Phase 6 (polish and release) next.
 
 ## The problem
 
@@ -59,6 +59,9 @@ and checks that your hand-in is complete. You can stop any time: type `/proofwor
 When all tasks are in, the reviewer scores each skill from 1 (missing) to 4 (strong), with evidence
 and improvements. It is practice feedback from an AI, not a certificate.
 
+You then get `report.html` in your run folder: skills, tasks, feedback and your hand-ins. Open it in a
+browser and use Print -> Save as PDF to share it. Read it first: it quotes your work.
+
 ## Roadmap
 
 - [x] Phase 0: Setup (repo, Python env, notes, skill skeleton)
@@ -66,7 +69,7 @@ and improvements. It is practice feedback from an AI, not a certificate.
 - [x] Phase 2: Simulation generator (company, messy data, tasks)
 - [x] Phase 3: AI manager (tasks over time, follow-ups, changing requirements, saved progress)
 - [x] Phase 4: Submissions + AI review (rubric per skill)
-- [ ] Phase 5: Portfolio report (HTML/PDF)
+- [x] Phase 5: Portfolio report (HTML/PDF)
 - [ ] Phase 6: Polish skill mode (Claude Code + Codex CLI), install guide, first release
 - [ ] Phase 7: Web app (provider layer, simple UI, free hosting)
 
