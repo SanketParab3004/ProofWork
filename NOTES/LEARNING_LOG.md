@@ -132,3 +132,7 @@ data with pandas, wrote SQL with DuckDB, handled a changed requirement and read 
 Claude scores on a fixed 1-4 scale with evidence; Python checks the review is complete and counts
 facts in the files. You wrote `skill_averages()` and got your first review.
 - **`excerpt`**: `splitlines()`, slicing `lines[:n]`, `"\n".join(...)`.
+
+### Phase 5 recap
+The report is plain Python building HTML from files that already exist, with no AI. Everything is
+escaped, and only file names are shown. You wrote `excerpt()`.

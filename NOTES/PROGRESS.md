@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 5: portfolio report (built on `phase-5-report`, not pushed). Phase 4 done (PR #4 merged, tag v0.4.0). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 6: polish + release (not started). Phase 5 done (PR #5 merged, tag v0.5.0). Phase 4 done (PR #4 merged, tag v0.4.0). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -39,8 +39,8 @@ Phase 5: portfolio report (built on `phase-5-report`, not pushed). Phase 4 done 
 1. 2026-12-29: review.py (rubric 1-4, file checks; user wrote `skill_averages()`), CLI
    inspect/review, SKILL.md step 4. Cartwheel run reviewed by the user (data cleaning 3,
    dashboarding 3, a/b testing 2). Next: 2026-12-29 report.py + `report` command + SKILL step 5 done (user wrote `excerpt()`); report built
-   for the Cartwheel run. Then: user reads it, README (demo image from a SYNTHETIC run only), ask before
-   push, PR #5, v0.5.0, LinkedIn post #3.
+   for the Cartwheel run. Report approved, PR #5 merged.
+   Next: LinkedIn post #3 (sample report from a SYNTHETIC run + one hard lesson), then Phase 6.
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
