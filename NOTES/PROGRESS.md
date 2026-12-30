@@ -37,8 +37,8 @@ Phase 4: AI review (built on `phase-4-review`, not pushed). Phase 3 done (PR #3 
    submitted; resume and requirement change both worked. Open: `work/ab_readout.md` (and its copy
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
 1. 2026-12-29: review.py (rubric 1-4, file checks; user wrote `skill_averages()`), CLI
-   inspect/review, SKILL.md step 4; headless test graded weak work low. Next: user runs
-   `/proofwork` on the Cartwheel run to get reviewed, then README, ask before push, PR #4, v0.4.0.
+   inspect/review, SKILL.md step 4. Cartwheel run reviewed by the user (data cleaning 3,
+   dashboarding 3, a/b testing 2). Next: README, ask before push, PR #4, v0.4.0.
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6

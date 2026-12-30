@@ -121,3 +121,9 @@ data with pandas, wrote SQL with DuckDB, handled a changed requirement and read 
 ## 2026-12-29
 - **`skill_averages`**: collect into a dict of lists (`setdefault`), then `sum / len` per skill.
 - **Practice**: write it again without looking.
+
+## 2026-12-29 (first review)
+- **Fill the answer where it is asked for**: a conclusion in the wrong section still counts as missing.
+- **Check quoted figures on all rows**, not the first 10 printed.
+- **`Int64`**: pandas whole-number type that allows blanks.
+- **Practice**: apply the review's improvements to the Cartwheel files.
