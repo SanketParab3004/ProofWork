@@ -26,7 +26,7 @@ pre{background:#f6f6f6;padding:10px;font-size:12px;white-space:pre-wrap;overflow
 """
 
 
-def excerpt(text: str, max_lines: int = 30) -> str:
+def excerpt(text: str, max_lines: int = 60) -> str:
     """The first max_lines lines; if more were cut, add "... (K more lines)"."""
     lines = text.splitlines()
     if len(lines) <= max_lines:

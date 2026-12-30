@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 5: portfolio report (not started). Phase 4 done (PR #4 merged, tag v0.4.0). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
+Phase 5: portfolio report (built on `phase-5-report`, not pushed). Phase 4 done (PR #4 merged, tag v0.4.0). Phase 3 done (PR #3 merged, tag v0.3.0). Phase 2 done (PR #2 merged, tag v0.2.0). Phase 1 done (PR #1 merged, tag v0.1.0).
 
 ## Done
 - 2026-11-10: Folder structure, notes files, AGENTS.md + CLAUDE.md, .gitignore, .env.example,
@@ -38,7 +38,9 @@ Phase 5: portfolio report (not started). Phase 4 done (PR #4 merged, tag v0.4.0)
    in submissions/) still has the `<roll out...>` placeholder under Recommendation.
 1. 2026-12-29: review.py (rubric 1-4, file checks; user wrote `skill_averages()`), CLI
    inspect/review, SKILL.md step 4. Cartwheel run reviewed by the user (data cleaning 3,
-   dashboarding 3, a/b testing 2). Next: Phase 5 on branch `phase-5-report` (portfolio report, HTML, from review.json).
+   dashboarding 3, a/b testing 2). Next: 2026-12-29 report.py + `report` command + SKILL step 5 done (user wrote `excerpt()`); report built
+   for the Cartwheel run. Then: user reads it, README (demo image from a SYNTHETIC run only), ask before
+   push, PR #5, v0.5.0, LinkedIn post #3.
 2. LinkedIn post #1: final text v9 in private/linkedin/ (user's own words). Ask user for the
    date they posted it; fill the table.
 3. Codex test was NOT done before the 2026-11-24 deadline. Retest in Codex in Phase 6
