@@ -7,6 +7,8 @@
   uv run proofwork next <run_folder>          assign the next task
   uv run proofwork change <run_folder> <file> record the requirement change (text in a file)
   uv run proofwork submit <run_folder> <path> hand in the current task
+  uv run proofwork inspect <run_folder>       facts about the handed-in files
+  uv run proofwork review <run_folder> <json> check and save the review, print skill scores
 
 The skill (Claude/Codex) writes the JSON and plays the manager; these commands
 check the files and keep the state, printing a short summary or the error.
@@ -17,11 +19,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from proofwork import manager
+from proofwork import manager, review
 from proofwork.parser import JobProfile, save_profile
 from proofwork.scenario import Scenario, generate, save_dataset
 
-USAGE = "usage: proofwork check|scenario <json> | start|status|next <run> | change|submit <run> <file>"
+USAGE = "usage: proofwork check|scenario <json> | start|status|next <run> | change|submit|review <run> <file> | inspect <run>"
 
 
 def check(path: Path) -> None:
@@ -89,6 +91,30 @@ def submit(run: Path, work: Path) -> None:
     print(f"OK: task {i + 1} submitted. {'all tasks done' if left is None else 'next task is ready'}")
 
 
+def finished_scenario(run: Path) -> Scenario:
+    if any(t.status is not manager.Status.SUBMITTED for t in manager.load(run).tasks):
+        raise ValueError("submit every task before the review")
+    return load_scenario(run)
+
+
+def inspect(run: Path) -> None:
+    sc = finished_scenario(run)
+    for i, task in enumerate(sc.tasks):
+        print(f"task {i + 1} (index {i}): {task.title} | skills: {', '.join(task.skills)}")
+        for line in review.inspect_task(run / "submissions", i, sc):
+            print(f"  {line}")
+
+
+def save_review(run: Path, review_file: Path) -> None:
+    sc = finished_scenario(run)
+    result = review.Review.model_validate_json(review_file.read_text(encoding="utf-8"))
+    review.check_review(result, sc)
+    (run / "review.json").write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    print("OK: review saved. levels: 1 missing, 2 partial, 3 meets, 4 strong")
+    for skill, level in review.skill_averages(result).items():
+        print(f"{skill}: {level:.1f}")
+
+
 COMMANDS = {
     "check": (check, "job profile", 1),
     "scenario": (scenario, "scenario", 1),
@@ -97,6 +123,8 @@ COMMANDS = {
     "next": (next_task, "file", 1),
     "change": (change, "file", 2),
     "submit": (submit, "file", 2),
+    "inspect": (inspect, "file", 1),
+    "review": (save_review, "review", 2),
 }
 
 
